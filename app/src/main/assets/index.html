@@ -89,9 +89,9 @@ textarea:focus{box-shadow:inset 0 0 0 2px var(--primary)}
 .empty b{display:block;font:700 22px var(--font);color:var(--on);margin-bottom:6px}
 .empty span{font:400 15px/1.45 var(--font-text)}
 
-.aisle{margin-bottom:18px;animation:aisleIn .6s var(--spring) both}
+.aisle{margin-bottom:14px;background:var(--surf);border-radius:32px;padding:14px 8px 8px;box-shadow:0 1px 2px rgba(60,40,0,.05),0 8px 24px -18px rgba(60,40,0,.3);animation:aisleIn .6s var(--spring) both}
 @keyframes aisleIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.ah{display:flex;align-items:center;gap:12px;margin:0 4px 10px}
+.ah{display:flex;align-items:center;gap:12px;margin:0 8px 12px}
 .ah .tile{width:44px;height:44px;display:grid;place-items:center;font-size:22px;background:var(--cc);clip-path:var(--shape);
   animation:tileSpin .9s var(--spring) both}
 @keyframes tileSpin{from{rotate:-90deg;scale:.4}}
@@ -144,17 +144,87 @@ textarea:focus{box-shadow:inset 0 0 0 2px var(--primary)}
 .bit{position:absolute;left:30px;top:50%;width:9px;height:14px;margin:-7px 0 0 -4.5px;border-radius:50% 50% 50% 0;pointer-events:none;z-index:2;
   animation:burst .75s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes burst{0%{transform:translate(0,0) rotate(var(--r)) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(calc(var(--r) + 220deg)) scale(1);opacity:0}}
+.cta{margin:16px auto 0;height:52px;padding:0 24px;border-radius:26px;background:var(--primary);color:#fff;font:600 16px var(--font);display:inline-flex;align-items:center;gap:8px;transition:border-radius .35s var(--spring),transform .35s var(--spring)}
+.cta:active{border-radius:14px;transform:scale(.96)}
+.cta svg{width:22px;height:22px}
 .hint{text-align:center;font:500 13px var(--font-text);color:#8F8677;margin:8px 0 0}
 
-/* ---------- floating toolbar + FAB ---------- */
-.dock{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 16px);z-index:25;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
-.toolbar{pointer-events:auto;display:flex;gap:4px;padding:8px;border-radius:34px;background:var(--on);
-  box-shadow:0 10px 30px -10px rgba(30,27,22,.55);transition:transform .5s var(--spring)}
-.tb{width:52px;height:52px;border-radius:26px;display:grid;place-items:center;color:#F6EEE1;transition:border-radius .35s var(--spring),background .2s,transform .35s var(--spring)}
-.tb svg{width:24px;height:24px}
-.tb:active{border-radius:14px;background:rgba(255,255,255,.16);transform:scale(.92)}
-.tb.danger{color:#FFB4AB}
-.fab{pointer-events:auto;height:68px;padding:0 24px 0 20px;border-radius:22px;background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px;
+/* ---------- bottom bar (Binkx-style split pill) ---------- */
+.bar{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 10px);z-index:25;max-width:580px;margin:0 auto;display:flex;gap:4px;align-items:stretch;
+  animation:barIn .7s var(--spring) both .1s}
+@keyframes barIn{from{transform:translateY(120%)}}
+.bar .seg{display:flex;align-items:center;gap:2px;padding:7px;background:rgba(36,31,27,.94);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.06),0 14px 34px -12px rgba(40,25,0,.6)}
+.bar .main{flex:1;min-width:0;border-radius:38px 16px 16px 38px}
+.bar .side{border-radius:16px 38px 38px 16px;padding-right:9px}
+.ib{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;color:#EFE5D7;flex-shrink:0;
+  transition:border-radius .35s var(--spring),background .2s,transform .35s var(--spring)}
+.ib svg{width:24px;height:24px}
+.ib:active{border-radius:14px;background:rgba(255,255,255,.14);transform:scale(.9)}
+.field{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:54px;padding:0 6px 0 8px;border-radius:27px;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .3s var(--ease),background .3s}
+.field:focus-within{background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 2px var(--banana)}
+.field .fb{width:34px;height:34px;flex-shrink:0;transition:transform .5s var(--spring)}
+.field:focus-within .fb{transform:rotate(-12deg) scale(1.1)}
+.field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:#FBF1E4;font:500 17px var(--font-text);
+  user-select:text;-webkit-user-select:text;caret-color:var(--banana)}
+.field input::placeholder{color:rgba(251,241,228,.5)}
+.send{width:42px;height:42px;border-radius:21px;background:var(--banana);color:#231A00;display:grid;place-items:center;flex-shrink:0;
+  transform:scale(0) rotate(-90deg);width:0;transition:transform .5s var(--spring),width .4s var(--spring),border-radius .3s var(--spring)}
+.send svg{width:22px;height:22px}
+.field.has .send{transform:none;width:42px}
+.send:active{border-radius:12px}
+.tabs{width:48px;height:48px;display:grid;place-items:center;border-radius:24px;transition:transform .35s var(--spring),background .2s}
+.tabs:active{transform:scale(.9);background:rgba(255,255,255,.14)}
+.tabs b{min-width:30px;height:30px;padding:0 5px;border:2.6px solid #EFE5D7;border-radius:9px;display:grid;place-items:center;color:#EFE5D7;font:700 15px/1 var(--font)}
+.tabs.bump b{animation:bump .45s var(--spring)}
+.tabs.zero b{border-color:var(--banana);color:var(--banana)}
+
+/* menu tray, springs open and closed */
+.scrim{position:fixed;inset:0;z-index:26;background:rgba(20,14,6,0);pointer-events:none;transition:background .3s var(--ease)}
+.scrim.on{pointer-events:auto}
+.scrim.dim{background:rgba(20,14,6,.38)}
+.menu{position:fixed;right:max(10px,calc(50% - 280px));bottom:calc(var(--sab) + 90px);z-index:27;width:250px;padding:8px;border-radius:30px;
+  background:rgba(40,35,30,.97);color:#F3E9DB;box-shadow:0 18px 40px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+  transform-origin:calc(100% - 40px) calc(100% + 30px);transform:scale(.4) translateY(30px);opacity:0;pointer-events:none;
+  transition:transform .5s var(--spring),opacity .18s}
+.menu.open{transform:none;opacity:1;pointer-events:auto}
+.mi{width:100%;height:54px;display:flex;align-items:center;gap:14px;padding:0 16px;border-radius:22px;font:500 16px var(--font);text-align:left;color:inherit;
+  transition:background .2s,border-radius .3s var(--spring),transform .3s var(--spring)}
+.mi:active{background:rgba(255,255,255,.1);border-radius:12px;transform:scale(.97)}
+.mi svg{width:22px;height:22px;flex-shrink:0;opacity:.9}
+.mi.danger{color:#FFB4AB}
+.menu hr{border:0;height:1px;background:rgba(255,255,255,.1);margin:6px 12px}
+.menu .mi:nth-child(n){animation:none}
+.menu.open .mi{animation:miIn .45s var(--spring) both}
+.menu.open .mi:nth-child(2){animation-delay:30ms}.menu.open .mi:nth-child(3){animation-delay:60ms}.menu.open .mi:nth-child(5){animation-delay:90ms}.menu.open .mi:nth-child(6){animation-delay:120ms}
+@keyframes miIn{from{opacity:0;transform:translateY(8px)}}
+
+/* bottom sheet for pasting a whole list */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:27;max-width:600px;margin:0 auto;background:var(--bg);border-radius:32px 32px 0 0;
+  padding:10px 16px calc(var(--sab) + 16px);box-shadow:0 -10px 40px -10px rgba(40,25,0,.35);transform:translateY(110%);
+  transition:transform .55s var(--spring)}
+.sheet.open{transform:none}
+.sheet .handle{width:36px;height:4px;border-radius:2px;background:var(--outline);margin:0 auto 14px}
+.sheet h3{margin:0 4px 4px;font:700 24px var(--font)}
+.sheet p{margin:0 4px 14px;font:400 15px var(--font-text);color:var(--onv)}
+
+/* confirm dialog */
+.dialog{position:fixed;left:50%;top:50%;z-index:28;width:min(88vw,340px);padding:24px;border-radius:32px;background:#FFF8EE;text-align:center;
+  transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;box-shadow:0 24px 60px -20px rgba(40,25,0,.5);
+  transition:transform .5s var(--spring),opacity .18s}
+.dialog.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.dialog .di{width:64px;height:64px;margin:0 auto 14px;display:grid;place-items:center;background:#FFDAD6;color:#B3261E;clip-path:var(--sunny)}
+.dialog.open .di{animation:tileSpin .8s var(--spring) both .05s}
+.dialog .di svg{width:30px;height:30px}
+.dialog h4{margin:0 0 8px;font:700 24px var(--font);letter-spacing:-.01em}
+.dialog p{margin:0 0 22px;font:400 15px/1.45 var(--font-text);color:var(--onv)}
+.dialog .row2{display:flex;gap:8px}
+.dialog .btn{flex:1;height:52px}
+.btn.text{background:var(--sch);color:var(--on)}
+.btn.error{background:#D3261E;color:#fff}
+.fab{position:fixed!important;right:max(14px,calc(50% - 276px));bottom:calc(var(--sab) + 92px);z-index:24;pointer-events:auto;height:64px;padding:0 24px 0 20px;border-radius:22px;background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px;
   font:700 17px var(--font);box-shadow:0 14px 30px -10px rgba(28,43,181,.75);width:0;padding:0;overflow:hidden;opacity:0;transform:scale(.4) rotate(-12deg);
   transition:transform .6s var(--spring),opacity .25s,width .55s var(--spring),padding .55s var(--spring),border-radius .35s var(--spring)}
 .fab.show{width:178px;padding:0 24px 0 20px;opacity:1;transform:none}
@@ -163,10 +233,9 @@ textarea:focus{box-shadow:inset 0 0 0 2px var(--primary)}
 .fab span{white-space:nowrap}
 .fab.show::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:fabPulse 1.8s ease-out infinite .7s}
 @keyframes fabPulse{0%{box-shadow:0 0 0 0 rgba(28,43,181,.55)}100%{box-shadow:0 0 0 16px rgba(28,43,181,0)}}
-.fab{position:relative}
 
 /* ---------- snackbar ---------- */
-.snack{position:fixed;left:14px;right:14px;bottom:calc(var(--sab) + 104px);z-index:30;max-width:532px;margin:0 auto;min-height:52px;
+.snack{position:fixed;left:14px;right:14px;bottom:calc(var(--sab) + 92px);z-index:30;max-width:532px;margin:0 auto;min-height:52px;
   background:var(--inverse);color:var(--oninverse);border-radius:16px;display:flex;align-items:center;padding:6px 8px 6px 18px;gap:8px;
   font:500 15px var(--font-text);box-shadow:0 8px 24px -8px rgba(0,0,0,.4);transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;
   transition:transform .5s var(--spring),opacity .2s}
@@ -279,28 +348,58 @@ textarea:focus{box-shadow:inset 0 0 0 2px var(--primary)}
     </div>
   </section>
 
-  <section class="composer">
-    <textarea id="input" placeholder="Paste or type your list…&#10;milk, 6 eggs, bread, 2x chicken and bananas"></textarea>
-    <div class="actions">
-      <button class="btn fill" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
-      <button class="btn tonal" id="replace">Replace</button>
-    </div>
-  </section>
+
 
   <div id="list"></div>
 </div>
 
-<div class="dock">
-  <div class="toolbar" id="toolbar">
-    <button class="tb" id="copy" aria-label="Copy list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
-    <button class="tb" id="share" aria-label="Share list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg></button>
-    <button class="tb" id="clearDone" aria-label="Clear ticked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6M3 16l3 3 5-6M14 9h7M14 18h7"/></svg></button>
-    <button class="tb danger" id="clearAll" aria-label="Clear all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button>
+<button class="fab" id="fab" aria-label="Shred the list">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 9V4h10v5M6 15v5M10 15v4M14 15v5M18 15v4"/></svg>
+  <span>Shred list</span>
+</button>
+
+<div class="bar" id="bar">
+  <div class="seg main">
+    <button class="ib" id="pasteBtn" aria-label="Paste a whole list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5V3.5h6v1M9 10h6M9 14h6M9 18h3"/></svg></button>
+    <label class="field" id="field">
+      <svg class="fb" viewBox="20 8 210 230" aria-hidden="true"><use href="#bnJazz"/></svg>
+      <input id="quick" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="sentences" placeholder="Add an item…">
+      <button class="send" id="send" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </label>
   </div>
-  <button class="fab" id="fab" aria-label="Shred the list">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 9V4h10v5M6 15v5M10 15v4M14 15v5M18 15v4"/></svg>
-    <span>Shred list</span>
-  </button>
+  <div class="seg side">
+    <button class="tabs" id="tabs" aria-label="Items left"><b id="leftCount">0</b></button>
+    <button class="ib" id="menuBtn" aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="menu" id="menu">
+  <button class="mi" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy list</button>
+  <button class="mi" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>Share list</button>
+  <button class="mi" id="pasteMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5V3.5h6v1M9 10h6M9 14h6M9 18h3"/></svg>Paste a whole list</button>
+  <hr>
+  <button class="mi" id="clearDone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6M3 16l3 3 5-6M14 9h7M14 18h7"/></svg>Clear ticked</button>
+  <button class="mi danger" id="clearAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>Clear whole list</button>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="handle"></div>
+  <h3>Paste a list</h3>
+  <p>Commas, new lines, bullets or "and" all work.</p>
+  <textarea id="input" placeholder="milk, 6 eggs, bread, 2x chicken and bananas"></textarea>
+  <div class="actions">
+    <button class="btn fill" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add to list</button>
+    <button class="btn tonal" id="replace">Replace</button>
+  </div>
+</div>
+
+<div class="dialog" id="dialog" role="alertdialog">
+  <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></div>
+  <h4>Clear the whole list?</h4>
+  <p id="dialogText"></p>
+  <div class="row2"><button class="btn text" id="dlgNo">Cancel</button><button class="btn error" id="dlgYes">Clear list</button></div>
 </div>
 
 <div class="snack" id="snack"><span id="snackText"></span><button id="snackAct">Undo</button></div>
@@ -588,7 +687,7 @@ function itemHTML(i, isNew){
 function render(fresh=[]){
   if(!items.length){
     list.innerHTML = `<div class="empty"><svg viewBox="20 8 210 230"><use href="#bnJazz"/></svg>
-      <b>Nothing on the list yet</b><span>Paste a list above, or share text to Shopanana from any app.</span></div>`;
+      <b>Nothing on the list yet</b><span>Type items in the bar below, paste a whole list, or share text to Shopanana from any app.</span><br><button class="cta" onclick="openSheet()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5V3.5h6v1M9 10h6M9 14h6M9 18h3"/></svg>Paste a list</button></div>`;
     updateStats(); return;
   }
   let n = 0;
@@ -616,6 +715,9 @@ function updateStats(){
   const done = items.filter(i=>i.done).length, total = items.length, left = total - done;
   document.getElementById("sub").textContent = !total ? "Your list is empty" : left ? `${done} of ${total} in the basket` : "Everything's in the basket! 🎉";
   document.getElementById("count2").textContent = total ? `${left} left` : "";
+  const lc = document.getElementById("leftCount"), tabs = document.getElementById("tabs");
+  if(lc.textContent !== String(left)){ lc.textContent = left; tabs.classList.remove("bump"); void tabs.offsetWidth; tabs.classList.add("bump"); }
+  tabs.classList.toggle("zero", total > 0 && !left);
   const w = document.getElementById("wave");
   w.classList.toggle("empty", !total);
   w.classList.toggle("full", total && !left);
@@ -659,22 +761,54 @@ function undoable(text, before){
    Adding
    ===================================================================== */
 const input = document.getElementById("input");
-async function submit(replace){
-  const parsed = parse(input.value);
-  if(!parsed.length){ toast("Type or paste something first"); input.focus(); return; }
-  input.blur(); audio();
-  await showLoader(650);
+const quick = document.getElementById("quick"), field = document.getElementById("field");
+async function addText(text, replace, slow){
+  const parsed = parse(text);
+  if(!parsed.length) return false;
+  audio();
+  if(slow) await showLoader(650);
   const before = items.slice();
   if(replace) items = [];
   const fresh = addItems(parsed);
-  input.value = "";
   save(); render(fresh); haptic("add"); blip(520,.08,.16);
   if(replace && before.length) undoable(`List replaced with ${parsed.length} item${parsed.length>1?"s":""}`, before);
-  else toast(`${parsed.length} item${parsed.length>1?"s":""} added`);
+  else toast(`${parsed.length===1 ? parsed[0].name : parsed.length+" items"} added`);
+  const el = list.querySelector(`.item[data-id="${fresh[fresh.length-1]}"]`);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  return true;
 }
+async function submit(replace){
+  if(!parse(input.value).length){ toast("Type or paste something first"); input.focus(); return; }
+  const t = input.value; input.value = ""; input.blur(); closeAll();
+  await addText(t, replace, true);
+}
+function quickAdd(){
+  const t = quick.value; if(!t.trim()) return;
+  quick.value = ""; field.classList.remove("has");
+  addText(t, false, false);
+}
+quick.addEventListener("input", () => field.classList.toggle("has", !!quick.value.trim()));
+quick.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); quickAdd(); } });
+document.getElementById("send").onclick = e => { e.preventDefault(); quickAdd(); quick.focus(); };
 document.getElementById("add").onclick = () => submit(false);
 document.getElementById("replace").onclick = () => submit(true);
-window.onSharedText = text => { input.value = text; submit(false); };
+window.onSharedText = text => { closeAll(); addText(text, false, true); };
+
+/* ---- trays: menu, sheet, dialog (all spring open and closed) ---- */
+const scrim = document.getElementById("scrim"), menu = document.getElementById("menu"), sheet = document.getElementById("sheet"), dialog = document.getElementById("dialog");
+function closeAll(){
+  [menu, sheet, dialog].forEach(e => e.classList.remove("open"));
+  scrim.classList.remove("on","dim");
+}
+function openTray(el, dim){
+  closeAll(); el.classList.add("open"); scrim.classList.add("on"); if(dim) scrim.classList.add("dim"); haptic("tick");
+}
+window.openSheet = () => { openTray(sheet, true); setTimeout(()=>input.focus(), 350); };
+scrim.onclick = closeAll;
+document.getElementById("menuBtn").onclick = () => menu.classList.contains("open") ? closeAll() : openTray(menu, false);
+document.getElementById("pasteBtn").onclick = openSheet;
+document.getElementById("pasteMenu").onclick = openSheet;
+document.getElementById("tabs").onclick = () => { window.scrollTo({top:0, behavior:"smooth"}); haptic("tick"); };
 
 /* =====================================================================
    Ticking + swiping
@@ -767,21 +901,30 @@ function listText(){
   }).filter(Boolean).join("\n\n");
 }
 document.getElementById("copy").onclick = async () => {
-  const t = listText(); if(!t) return toast("Nothing left to copy");
+  closeAll(); const t = listText(); if(!t) return toast("Nothing left to copy");
   try{ Native ? Native.copy(t) : await navigator.clipboard.writeText(t); haptic("tick"); toast("List copied"); }catch(e){ toast("Couldn't copy"); }
 };
 document.getElementById("share").onclick = async () => {
-  const t = listText(); if(!t) return toast("Nothing left to share");
+  closeAll(); const t = listText(); if(!t) return toast("Nothing left to share");
   try{ if(Native) Native.share("🍌 Shopanana list\n\n" + t); else if(navigator.share) await navigator.share({text:t}); else toast("Sharing isn't available here"); }catch(e){}
 };
 document.getElementById("clearDone").onclick = () => {
-  if(!items.some(i=>i.done)) return toast("Nothing ticked yet");
+  closeAll(); if(!items.some(i=>i.done)) return toast("Nothing ticked yet");
   const before = items.slice(); const n = items.filter(i=>i.done).length;
   items = items.filter(i=>!i.done); save(); render(); haptic("delete");
   undoable(`Cleared ${n} ticked item${n>1?"s":""}`, before);
 };
 document.getElementById("clearAll").onclick = () => {
-  if(!items.length) return toast("The list is already empty");
+  if(!items.length){ closeAll(); return toast("The list is already empty"); }
+  const left = items.filter(i=>!i.done).length;
+  document.getElementById("dialogText").textContent = left
+    ? `This removes all ${items.length} item${items.length>1?"s":""}, including ${left} you haven't got yet.`
+    : `This removes all ${items.length} item${items.length>1?"s":""}.`;
+  openTray(dialog, true); haptic("delete");
+};
+document.getElementById("dlgNo").onclick = closeAll;
+document.getElementById("dlgYes").onclick = () => {
+  closeAll();
   const before = items.slice();
   items = []; save(); render(); haptic("delete");
   undoable("List cleared", before);
@@ -948,6 +1091,8 @@ stage.onclick = endShow;
    ===================================================================== */
 window.onAndroidBack = () => {
   if(stage.classList.contains("on")){ endShow(); return true; }
+  if(dialog.classList.contains("open") || sheet.classList.contains("open") || menu.classList.contains("open")){ closeAll(); return true; }
+  if(document.activeElement === quick){ quick.blur(); return true; }
   if(snack.classList.contains("show")){ snack.classList.remove("show"); return true; }
   if(document.activeElement === input){ input.blur(); return true; }
   return false;
